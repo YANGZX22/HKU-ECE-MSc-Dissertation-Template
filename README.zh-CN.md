@@ -1,11 +1,14 @@
-# HKU ECE MSc 毕业论文 LaTeX 模板
+<h1 align="center">HKU ECE M.Sc. 毕业论文 LaTeX 模板</h1>
 
-本仓库提供一个 HKU ECE MSc final dissertation/report 的 LaTeX 模板。模板已经配置好首页、前置页、章节结构、目录、图表目录、参考文献、样例图片和章节写作说明，可以直接作为论文项目的起点。
+<p align="center">
+<a href="README.md">English</a> | 简体中文 | <a href="README.zh-HK.md">繁體中文</a>
+</p>
 
-英文说明见 [README.md](README.md)。
+本仓库提供一个香港大学工程学院 ECE Master of Science (M.Sc.) 毕业论文 (Dissertation) 的 LaTeX 模板。模板已经配置好首页、前置页、章节结构、目录、图表目录、参考文献、样例图片和章节写作说明，可以直接作为论文项目的起点。
 
-## 模板特点
+## 格式
 
+- 遵循 2026 HKU ECE M.Sc. Moodle 程序提供的 [.docx 模板](https://docs.google.com/document/d/1-CYaa02tVP_KbrOG3NTDs8q2SehJ-lYF/edit?usp=sharing&ouid=107516997935154803843&rtpof=true&sd=true)
 - A4 页面，12 pt Times 风格正文字体
 - 双倍行距和匹配论文格式的页边距
 - 首页、摘要、声明、致谢、目录、表目录、图目录
@@ -14,7 +17,6 @@
 - 使用 `IEEEtran.bst` 生成 IEEE 风格参考文献
 - `sections/` 中提供章节写作骨架
 - 第 5 章包含样例图片引用
-- 姓名和学号使用占位符，避免隐私信息进入模板仓库
 
 ## 项目结构
 
@@ -95,7 +97,8 @@ latexmk -c
 
 ## 隐私说明
 
-模板刻意将姓名和学号设置为占位符。除非是在准备私人提交版本，否则不要把个人签名、私人联系方式、真实学号或保密数据提交到公开仓库。
+模板将姓名和学号设置为占位符。除非是在准备私人提交版本，否则不要把个人签名、私人联系方式、真实学号或保密数据提交到公开仓库。
 
-`.gitignore` 已排除 `main.aux`、`main.log`、`main.pdf` 等 LaTeX 编译产物和本地编辑器配置。
+## 许可证
 
+本项目基于 [MIT License](LICENSE) 发布。

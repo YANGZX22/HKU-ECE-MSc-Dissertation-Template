@@ -1,11 +1,14 @@
-# HKU ECE MSc Dissertation LaTeX Template
+<h1 align="center">HKU ECE M.Sc. Programme Dissertation LaTeX Template</h1>
 
-This repository provides a LaTeX template for an HKU ECE MSc final dissertation/report. It is arranged as a clean starter project: the title page, front matter, chapter structure, table/list formatting, example references, and example figure are already wired together.
+<p align="center">
+English | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-HK.md">繁體中文</a>
+</p>
 
-Chinese documentation is available in [README.zh-CN.md](README.zh-CN.md).
+This repository provides a LaTeX template for an HKU ECE Master of Science (M.Sc.) programme final dissertation/report. It is arranged as a clean starter project: the title page, front matter, chapter structure, table/list formatting, example references, and example figure are already wired together.
 
-## Features
+## Format
 
+- Follow the [.docx template](https://docs.google.com/document/d/1-CYaa02tVP_KbrOG3NTDs8q2SehJ-lYF/edit?usp=sharing&ouid=107516997935154803843&rtpof=true&sd=true) provided by the HKU ECE M.Sc. programme Moodle
 - A4 dissertation layout with 12 pt Times-style text
 - Double line spacing and matched page margins
 - Title page, abstract, declaration, acknowledgement, table of contents, list of tables, and list of figures
@@ -14,7 +17,6 @@ Chinese documentation is available in [README.zh-CN.md](README.zh-CN.md).
 - IEEE-style bibliography via `IEEEtran.bst`
 - Example chapter skeletons under `sections/`
 - Example figure usage in Chapter 5
-- Local privacy placeholders for student name and student number
 
 ## Project Structure
 
@@ -51,6 +53,18 @@ To clean generated files:
 ```bash
 latexmk -c
 ```
+
+## Overleaf
+
+This template also works on Overleaf.
+
+1. Download this repository as a ZIP file, or clone it locally and compress the project folder.
+2. In Overleaf, create a new project with **New Project > Upload Project** and upload the ZIP file.
+3. Open **Menu** and set **Main document** to `main.tex`.
+4. Use the default `pdfLaTeX` compiler. The template is designed to compile with standard LaTeX packages available on Overleaf.
+5. Keep the folder structure unchanged, especially `sections/`, `figures/`, `Bib.bib`, and `main.tex`.
+
+If references or the table of contents look incomplete after the first compile, click **Recompile** again. Overleaf may need multiple passes to resolve citations, cross-references, and lists of figures/tables.
 
 ## Editing the Template
 
@@ -97,5 +111,6 @@ The bibliography is generated automatically when compiling with `latexmk`.
 
 This template intentionally uses placeholders for student name and student number. Do not commit personal signatures, private contact details, student IDs, or confidential data unless you are deliberately preparing a private submission copy.
 
-Generated LaTeX files such as `main.aux`, `main.log`, `main.pdf`, and local editor settings are excluded by `.gitignore`.
+## License
 
+This project is released under the [MIT License](LICENSE).
