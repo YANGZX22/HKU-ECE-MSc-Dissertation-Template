@@ -4,11 +4,15 @@
 <a href="README.md">English</a> | 简体中文 | <a href="README.zh-HK.md">繁體中文</a>
 </p>
 
+<p align="center">
+  <img src="assets/preview-page-1.png" alt="模板首页预览" width="420">
+</p>
+
 本仓库提供一个香港大学工程学院 ECE Master of Science (M.Sc.) 毕业论文 (Dissertation) 的 LaTeX 模板。模板已经配置好首页、前置页、章节结构、目录、图表目录、参考文献、样例图片和章节写作说明，可以直接作为论文项目的起点。
 
 ## 格式
 
-- 遵循 2026 HKU ECE M.Sc. Moodle 程序提供的 [.docx 模板](https://docs.google.com/document/d/1-CYaa02tVP_KbrOG3NTDs8q2SehJ-lYF/edit?usp=sharing&ouid=107516997935154803843&rtpof=true&sd=true)
+- 遵循 2026 HKU ECE M.Sc. Moodle 提供的 [.docx 模板](https://docs.google.com/document/d/1-CYaa02tVP_KbrOG3NTDs8q2SehJ-lYF/edit?usp=sharing&ouid=107516997935154803843&rtpof=true&sd=true)
 - A4 页面，12 pt Times 风格正文字体
 - 双倍行距和匹配论文格式的页边距
 - 首页、摘要、声明、致谢、目录、表目录、图目录
@@ -25,6 +29,8 @@
 .
 ├── main.tex                  # LaTeX 主文件
 ├── Bib.bib                   # 示例 BibTeX 文献库
+├── assets/
+│   └── preview-page-1.png    # README 中使用的首页预览图
 ├── sections/                 # 各章节文件
 │   ├── section_1.tex
 │   ├── section_2.tex
@@ -75,6 +81,9 @@ latexmk -c
 正文内容写在 `sections/` 目录下的章节文件中。目前这些文件保留的是格式说明和写作提示，不包含个人论文正文。
 
 ## 图片
+
+> [!NOTE]
+> `assets/` 和 `figures/` 用途不同。`assets/` 只用于 README/GitHub 页面预览，不参与论文 LaTeX 编译；论文正文中真正使用的图片应放在 `figures/` 目录，并在 `.tex` 文件中引用。
 
 将图片放入 `figures/` 目录，并按以下方式引用：
 

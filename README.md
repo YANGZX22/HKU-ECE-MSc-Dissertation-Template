@@ -4,6 +4,10 @@
 English | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-HK.md">繁體中文</a>
 </p>
 
+<p align="center">
+  <img src="assets/preview-page-1.png" alt="Template first page preview" width="420">
+</p>
+
 This repository provides a LaTeX template for an HKU ECE Master of Science (M.Sc.) programme final dissertation/report. It is arranged as a clean starter project: the title page, front matter, chapter structure, table/list formatting, example references, and example figure are already wired together.
 
 ## Format
@@ -25,6 +29,8 @@ This repository provides a LaTeX template for an HKU ECE Master of Science (M.Sc
 .
 ├── main.tex                  # Main LaTeX entry point
 ├── Bib.bib                   # Example BibTeX database
+├── assets/
+│   └── preview-page-1.png    # First-page preview used by README files
 ├── sections/                 # Chapter files
 │   ├── section_1.tex
 │   ├── section_2.tex
@@ -87,6 +93,12 @@ For `\authordegree`, put down your 1st degree, with the abbreviation of the name
 Write the main content in the files under `sections/`. The current chapter files contain formatting and writing guidance rather than personal dissertation content.
 
 ## Figures
+
+> [!NOTE]
+> `assets/` and `figures/` have different purposes. `assets/` is only used for
+> README/GitHub preview images and is not used when compiling the dissertation.
+> Figures used in the dissertation body should be placed in `figures/` and
+> referenced from `.tex` files.
 
 Place figures in the `figures/` folder and include them using:
 
