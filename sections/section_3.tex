@@ -1,0 +1,48 @@
+% !TEX root = ../main.tex
+
+\chapter{Technical Review}
+\label{sec:technical}
+
+\section{Problem Definition}
+Define the technical problem precisely. Introduce the notation, variables,
+inputs, outputs, and assumptions used throughout the dissertation. If the work is
+not mathematical, use this section to define the system boundary and evaluation
+criteria.
+
+\section{System Model or Conceptual Framework}
+Present the model, architecture, workflow, or conceptual framework on which the
+study is based. Keep definitions consistent and avoid introducing results before
+the methodology chapter.
+
+\begin{equation}
+  y = f(x;\theta) + \epsilon ,
+  \label{eq:example_model}
+\end{equation}
+where $x$ denotes the input, $\theta$ denotes the model parameters, and
+$\epsilon$ denotes the residual term. Replace \eqref{eq:example_model} with the
+model used in the dissertation.
+
+\section{Baseline Methods}
+Describe the baseline theories, algorithms, designs, datasets, or experimental
+conditions against which the proposed contribution will be compared. Explain why
+each baseline is relevant and what its limitations are.
+
+\section{Evaluation Metrics}
+Define the metrics used to assess performance, accuracy, robustness, complexity,
+cost, or interpretability. Include equations for quantitative metrics and
+explain how qualitative evidence will be assessed.
+
+\begin{table}[htbp]
+\centering
+\caption{Example table format for key symbols or parameters}
+\label{tab:example_symbols}
+\begin{tabular}{lll}
+\toprule
+Symbol & Meaning & Unit or Range \\
+\midrule
+$x$ & Input variable & [unit] \\
+$\theta$ & Model parameter & [range] \\
+$M$ & Evaluation metric & [unit] \\
+\bottomrule
+\end{tabular}
+\end{table}

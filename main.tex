@@ -1,0 +1,302 @@
+%==============================================================================
+%  MSc Final Report / Dissertation Template
+%  [Department Name]
+%  [University Name]
+%
+%  Re-created in LaTeX to match the Word/PDF template exactly:
+%    - A4 paper, Times New Roman, 12 pt body text
+%    - Double line spacing
+%    - Title page / Abstract / Declaration / Acknowledgement
+%    - Table of Contents / List of Tables / List of Figures
+%    - "Chapter N  Title" headings, numbered sections and equations
+%    - "Page N" running header
+%
+%  Compile with:  pdflatex  (run twice for the table of contents)
+%==============================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+%------------------------------------------------------------------------------
+%  Fonts: Times New Roman look-alike for text and maths
+%------------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}          % Times New Roman text + matching maths
+\usepackage{helvet}            % Helvetica (Arial-like) for sans / figures
+\usepackage{courier}           % Courier for monospaced
+
+%------------------------------------------------------------------------------
+%  Standard IEEEtran package set (same packages an IEEEtran paper loads)
+%------------------------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{subcaption}
+%\usepackage[caption=false,font=footnotesize]{subfig} % removed: clashes with subcaption+hyperref
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage{color}
+\usepackage{balance}
+
+%------------------------------------------------------------------------------
+%  Page geometry (margins matched to the template, ~1.25in left/right)
+%------------------------------------------------------------------------------
+%  Top margin ~124 pt to first heading baseline; "Page N" footer ~38 pt up.
+\usepackage[a4paper,left=3.17cm,right=3.06cm,top=2.53cm,bottom=2.7cm,
+            headheight=14pt,footskip=38pt]{geometry}
+
+%------------------------------------------------------------------------------
+%  Line spacing (template body baseline-to-baseline is 31.2 pt -> stretch 2.16)
+%------------------------------------------------------------------------------
+\usepackage{setspace}
+\setstretch{2.16}
+
+%  Reduce the vertical gaps immediately above/below displayed equations that
+%  double spacing inflates, without altering paragraph line spacing.
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{6pt plus 2pt minus 2pt}%
+  \setlength\belowdisplayskip{6pt plus 2pt minus 2pt}%
+  \setlength\abovedisplayshortskip{0pt plus 2pt}%
+  \setlength\belowdisplayshortskip{4pt plus 2pt minus 2pt}%
+}
+\makeatother
+
+%------------------------------------------------------------------------------
+%  "Page N" appears bottom-right as a FOOTER (no top header), body pages only
+%------------------------------------------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\normalfont\fontsize{9}{11}\selectfont Page \thepage}
+% Chapter-opening / TOC pages carry no header but keep the page footer
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[R]{\normalfont\fontsize{9}{11}\selectfont Page \thepage}%
+}
+% Body: chapter-opening pages keep the same "Page N" footer (defined later)
+\newcommand{\bodyplainstyle}{%
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \fancyfoot[R]{\normalfont\fontsize{9}{11}\selectfont Page \thepage}%
+  }%
+}
+
+%------------------------------------------------------------------------------
+%  Heading formatting to match the template
+%    Chapter : 16 pt bold,  "CHAPTER N  TITLE"
+%    Section : 12 pt bold
+%    Subsec  : 12 pt bold
+%------------------------------------------------------------------------------
+\usepackage[explicit]{titlesec}
+
+\titleformat{\chapter}[block]
+  {\normalfont\bfseries\fontsize{16}{19}\selectfont}
+  {CHAPTER \thechapter\hspace{0.5em}}{0pt}{\MakeUppercase{#1}}
+\titlespacing*{\chapter}{0pt}{0pt}{30pt}
+
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\thesection}{0.6em}{#1}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\thesubsection}{0.6em}{#1}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+%------------------------------------------------------------------------------
+%  Equation numbering per chapter:  (1.1), (1.2), ...
+%------------------------------------------------------------------------------
+\numberwithin{equation}{chapter}
+\numberwithin{table}{chapter}
+\numberwithin{figure}{chapter}
+
+%  Caption style: "Table 2.1 ..." / "Fig. 2.1. ..."
+\usepackage{caption}
+\captionsetup{font=normalsize,labelsep=space}
+\DeclareCaptionLabelFormat{figlabel}{#1~#2.}
+\captionsetup[figure]{name=Fig.,labelformat=figlabel}
+\captionsetup[table]{name=Table}
+
+%  Float placement: allow figures to share a page with text instead of being
+%  relegated to a standalone float page (prevents a mid-size figure from
+%  appearing alone on an otherwise blank page).
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+%==============================================================================
+%  Front-matter values  --  EDIT THESE
+%==============================================================================
+\newcommand{\thesistitle}{[Dissertation Title]:\\ \mbox{[Optional Subtitle]}}
+\newcommand{\authorname}{[Student Name]}
+\newcommand{\authorid}{[Student Number]}
+\newcommand{\authordegree}{M.Sc.}
+\newcommand{\thesismonth}{June 2026}
+
+
+%---- hyperref carried over from the original report ----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\begin{document}
+%TC:ignore  % front matter excluded from the body word count
+
+
+%==============================================================================
+%  TITLE PAGE
+%==============================================================================
+\begin{titlepage}
+\begin{spacing}{1.0}
+\centering
+\vspace*{1.5cm}
+
+{\bfseries\fontsize{20}{24}\selectfont \thesistitle\par}
+
+\vspace{1.8cm}
+{\fontsize{12}{14}\selectfont Submitted by\par}
+
+\vspace{1.6cm}
+{\bfseries\fontsize{12}{14}\selectfont \authorname\par}
+\vspace{0.4cm}
+{\fontsize{12}{14}\selectfont \authorid\par}
+\vspace{0.4cm}
+{\itshape\fontsize{12}{14}\selectfont \authordegree\par}
+
+\vspace{2.0cm}
+{\fontsize{12}{14}\selectfont
+A dissertation submitted in partial fulfilment of the requirements for the degree of\\[6pt]
+Master of Science in Engineering\\[2pt]
+(Electrical and Electronic Engineering)\par}
+
+\vspace{1.0cm}
+{\fontsize{12}{14}\selectfont
+At the\\[4pt]
+Department of Electrical and Computer Engineering\\[2pt]
+The University of Hong Kong\par}
+
+\vspace{1.4cm}
+{\fontsize{12}{14}\selectfont
+In\\[4pt]
+\thesismonth\par}
+
+\vfill
+\end{spacing}
+\end{titlepage}
+
+%==============================================================================
+%  FRONT MATTER  (lowercase Roman page numbers, no header)
+%==============================================================================
+\pagestyle{fancy}
+\pagenumbering{roman}\setcounter{page}{1}
+
+%------------------------------------ ABSTRACT --------------------------------
+\chapter*{ABSTRACT}\thispagestyle{fancy}
+\addcontentsline{toc}{chapter}{Abstract}
+
+\noindent\textbf{Format instruction.}
+Write one concise paragraph of approximately 200--350 words. The abstract should
+state the research problem, the motivation, the method or approach, the main
+results, and the contribution of the dissertation. Do not include citations,
+figures, tables, acknowledgements, or private contact details. Replace this
+instructional paragraph with the final abstract before submission.
+
+%------------------------------------ DECLARATION -----------------------------
+\chapter*{DECLARATION}\thispagestyle{fancy}
+\addcontentsline{toc}{chapter}{Declaration}
+
+I declare that this dissertation represents my own work, except where due
+acknowledgement is made, and that it has not been previously included in a thesis,
+dissertation or report submitted to this University or to any other institution for a
+degree, diploma or other qualifications.
+
+\vspace{2em}
+
+\noindent Signed \rule{7cm}{0.4pt}
+
+\vspace{1em}
+\noindent \authorname
+
+\vspace{1em}
+\noindent Date \rule{7cm}{0.4pt}
+
+%------------------------------------ ACKNOWLEDGEMENT -------------------------
+\chapter*{ACKNOWLEDGEMENT}\thispagestyle{fancy}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+\noindent\textbf{Format instruction.}
+Use this page to acknowledge academic supervision, technical assistance, funding
+support, and personal support where appropriate. Keep the wording professional
+and concise. Do not include sensitive personal details, private addresses, phone
+numbers, signatures, or student identification numbers in this section.
+
+%------------------------------------ CONTENTS / LISTS ------------------------
+\begin{spacing}{1.15}
+\hypersetup{linkcolor=black}
+\renewcommand{\contentsname}{TABLE OF CONTENT}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Table of Content}
+\tableofcontents
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\hypersetup{linkcolor=blue}
+\end{spacing}
+
+%==============================================================================
+%  MAIN BODY  (Arabic page numbers, "Page N" header)
+%==============================================================================
+\cleardoublepage
+\bodyplainstyle
+\pagestyle{fancy}
+\pagenumbering{arabic}\setcounter{page}{1}
+
+%------------------------------------------------------------------------------
+
+%TC:endignore  % body word count starts here
+
+%==============================================================================
+%  MAIN BODY CHAPTERS
+%==============================================================================
+\input{sections/section_1}   % Introduction
+\input{sections/section_2}   % Literature Review
+\input{sections/section_3}   % Technical Review / Background
+\input{sections/section_4}   % Methodology / Technical Contribution
+\input{sections/section_5}   % Results and Discussion
+\input{sections/section_6}   % Conclusion and Future Work
+
+%==============================================================================
+%  REFERENCES
+%==============================================================================
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\begin{spacing}{1.0}
+\renewcommand{\bibname}{REFERENCES}
+\vspace{1ex}
+
+\bibliographystyle{IEEEtran}
+\bibliography{Bib}
+\end{spacing}
+
+\end{document}
