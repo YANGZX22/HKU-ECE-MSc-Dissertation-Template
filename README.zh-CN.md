@@ -17,6 +17,7 @@
 - 使用 `IEEEtran.bst` 生成 IEEE 风格参考文献
 - `sections/` 中提供章节写作骨架
 - 第 5 章包含样例图片引用
+- 包含样例编译 PDF：`main.pdf`
 
 ## 项目结构
 
@@ -33,6 +34,7 @@
 │   └── section_6.tex
 ├── figures/
 │   └── examplefigure.pdf     # section_5.tex 中使用的样例图片
+├── main.pdf                  # 样例编译 PDF
 ├── texcount.pl               # 本地字数统计辅助脚本
 ├── .latexmkrc                # latexmk 配置
 └── README.md
@@ -46,7 +48,7 @@
 latexmk -pdf main.tex
 ```
 
-编译结果会生成 `main.pdf`。
+编译结果会生成 `main.pdf`。本仓库已包含一个样例编译版 `main.pdf`，方便在自行编译前预览模板效果。
 
 清理编译中间文件可运行：
 
@@ -62,11 +64,13 @@ latexmk -c
 \newcommand{\thesistitle}{[Dissertation Title]:\\ \mbox{[Optional Subtitle]}}
 \newcommand{\authorname}{[Student Name]}
 \newcommand{\authorid}{[Student Number]}
-\newcommand{\authordegree}{M.Sc.}
+\newcommand{\authordegree}{B. Eng. (HKU)}
 \newcommand{\thesismonth}{June 2026}
 ```
 
 提交前，将方括号中的占位符替换为最终论文题目、姓名和学号。
+
+`\authordegree` 应填写你的第一学位和大学简称，即 “Put down your 1st degree, with the abbreviation of the name of your university”，例如 `B. Eng. (HKU)`。
 
 正文内容写在 `sections/` 目录下的章节文件中。目前这些文件保留的是格式说明和写作提示，不包含个人论文正文。
 

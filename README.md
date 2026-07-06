@@ -17,6 +17,7 @@ This repository provides a LaTeX template for an HKU ECE Master of Science (M.Sc
 - IEEE-style bibliography via `IEEEtran.bst`
 - Example chapter skeletons under `sections/`
 - Example figure usage in Chapter 5
+- Sample compiled PDF included as `main.pdf`
 
 ## Project Structure
 
@@ -33,6 +34,7 @@ This repository provides a LaTeX template for an HKU ECE Master of Science (M.Sc
 │   └── section_6.tex
 ├── figures/
 │   └── examplefigure.pdf     # Sample figure used by section_5.tex
+├── main.pdf                  # Sample compiled PDF
 ├── texcount.pl               # Local word-count helper
 ├── .latexmkrc                # latexmk helper configuration
 └── README.md
@@ -46,7 +48,7 @@ Install a LaTeX distribution such as TeX Live or MacTeX, then run:
 latexmk -pdf main.tex
 ```
 
-The output PDF will be generated as `main.pdf`.
+The output PDF will be generated as `main.pdf`. This repository includes a sample compiled `main.pdf` so you can preview the template output before compiling it yourself.
 
 To clean generated files:
 
@@ -74,11 +76,13 @@ Edit the front-matter values in `main.tex`:
 \newcommand{\thesistitle}{[Dissertation Title]:\\ \mbox{[Optional Subtitle]}}
 \newcommand{\authorname}{[Student Name]}
 \newcommand{\authorid}{[Student Number]}
-\newcommand{\authordegree}{M.Sc.}
+\newcommand{\authordegree}{B. Eng. (HKU)}
 \newcommand{\thesismonth}{June 2026}
 ```
 
 Before submission, replace the bracketed placeholders with the final dissertation title, student name, and student number.
+
+For `\authordegree`, put down your 1st degree, with the abbreviation of the name of your university, for example `B. Eng. (HKU)`.
 
 Write the main content in the files under `sections/`. The current chapter files contain formatting and writing guidance rather than personal dissertation content.
 
