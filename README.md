@@ -4,11 +4,15 @@
 English | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-HK.md">繁體中文</a>
 </p>
 
-<p align="center">
-  <img src="assets/preview-page-1.png" alt="Template first page preview" width="420">
-</p>
-
 This repository provides a LaTeX template for an HKU ECE Master of Science (M.Sc.) programme final dissertation/report. It is arranged as a clean starter project: the title page, front matter, chapter structure, table/list formatting, example references, and example figure are already wired together.
+
+## Preview
+
+First page of the compiled sample PDF:
+
+<p align="center">
+  <img src="assets/preview-page-1.png" alt="Template first page preview" width="320">
+</p>
 
 ## Format
 

@@ -4,11 +4,15 @@
 <a href="README.md">English</a> | 简体中文 | <a href="README.zh-HK.md">繁體中文</a>
 </p>
 
-<p align="center">
-  <img src="assets/preview-page-1.png" alt="模板首页预览" width="420">
-</p>
-
 本仓库提供一个香港大学工程学院 ECE Master of Science (M.Sc.) 毕业论文 (Dissertation) 的 LaTeX 模板。模板已经配置好首页、前置页、章节结构、目录、图表目录、参考文献、样例图片和章节写作说明，可以直接作为论文项目的起点。
+
+## 预览
+
+样例编译 PDF 的第一页：
+
+<p align="center">
+  <img src="assets/preview-page-1.png" alt="模板首页预览" width="320">
+</p>
 
 ## 格式
 
